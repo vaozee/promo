@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suite Launcher — PT. PSAM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-0:#070a18;
+    --bg-1:#0b0f24;
+    --bg-2:#111631;
+    --cyan:#22d3ee;
+    --purple:#a78bfa;
+    --gold:#f7c948;
+    --ink:#e8ecf7;
+    --ink-dim:#9aa3c4;
+    --line:rgba(232,236,247,0.09);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{background:var(--bg-0); color:var(--ink); font-family:'Inter',sans-serif; overflow-x:hidden;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(34,211,238,0.14), transparent 60%),
+      radial-gradient(ellipse 800px 600px at 90% 10%, rgba(167,139,250,0.12), transparent 55%),
+      radial-gradient(ellipse 700px 500px at 50% 100%, rgba(247,201,72,0.06), transparent 60%),
+      var(--bg-0);
+  }
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:90px 0 60px; position:relative;}
+  .eyebrow{
+    font-family:'Space Grotesk',monospace; font-size:12.5px; letter-spacing:.22em; text-transform:uppercase;
+    color:var(--cyan); display:flex; align-items:center; gap:10px; margin-bottom:26px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--cyan); display:inline-block;}
+  h1.title{
+    font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-0.02em;
+    font-size:clamp(38px,6vw,72px); line-height:1.03;
+    background:linear-gradient(100deg,#ffffff 20%, var(--cyan) 55%, var(--purple) 85%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    max-width:820px;
+  }
+  p.subtitle{
+    margin-top:22px; font-size:18px; line-height:1.65; color:var(--ink-dim); max-width:560px;
+  }
+  p.subtitle b{color:var(--ink); font-weight:600;}
+
+  .hub-stage{
+    margin-top:64px; position:relative; height:340px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hub-core{
+    position:relative; width:118px; height:118px; border-radius:26px;
+    background:linear-gradient(145deg,#161c40,#0c1029);
+    border:1px solid rgba(34,211,238,0.35);
+    box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset, 0 0 60px rgba(34,211,238,0.25), 0 25px 60px rgba(0,0,0,0.5);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',monospace; font-weight:700; font-size:13px; letter-spacing:.05em;
+    color:var(--cyan); text-align:center; z-index:5;
+  }
+  .orbit{
+    position:absolute; border:1px dashed rgba(232,236,247,0.12); border-radius:50%;
+    top:50%; left:50%; transform:translate(-50%,-50%);
+  }
+  .orbit.o1{width:320px; height:320px; animation:spin 40s linear infinite;}
+  .orbit.o2{width:230px; height:230px; animation:spin 28s linear infinite reverse;}
+  .node{
+    position:absolute; width:46px; height:46px; border-radius:12px;
+    background:rgba(17,22,49,0.9); border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:19px;
+    backdrop-filter:blur(6px);
+  }
+  @keyframes spin{ to{ transform:translate(-50%,-50%) rotate(360deg);} }
+  .node-fixed{ animation:none !important; }
+
+  /* place nodes on orbit o1 (7 apps) */
+  .n1{ top:-23px; left:50%; margin-left:-23px; border-color:rgba(34,211,238,.5); box-shadow:0 0 20px rgba(34,211,238,.25);}
+  .n2{ top:23%; right:-23px; border-color:rgba(167,139,250,.5); box-shadow:0 0 20px rgba(167,139,250,.25);}
+  .n3{ bottom:23%; right:-23px; border-color:rgba(247,201,72,.5); box-shadow:0 0 20px rgba(247,201,72,.25);}
+  .n4{ bottom:-23px; left:50%; margin-left:-23px; border-color:rgba(34,211,238,.5); box-shadow:0 0 20px rgba(34,211,238,.25);}
+  .n5{ bottom:23%; left:-23px; border-color:rgba(167,139,250,.5); box-shadow:0 0 20px rgba(167,139,250,.25);}
+  .n6{ top:23%; left:-23px; border-color:rgba(247,201,72,.5); box-shadow:0 0 20px rgba(247,201,72,.25);}
+  .n7{ top:-8px; left:14%; border-color:rgba(34,211,238,.35);}
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label{
+    font-family:'Space Grotesk',monospace; font-size:12px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--ink-dim); margin:100px 0 6px;
+  }
+  h2.section-title{
+    font-family:'Sora',sans-serif; font-weight:700; font-size:clamp(26px,3.4vw,36px); margin-bottom:44px; letter-spacing:-.01em;
+  }
+
+  /* ---------- APP GRID ---------- */
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; padding-bottom:110px;
+  }
+  .card{
+    position:relative; border-radius:20px; padding:28px 26px 26px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
+    border:1px solid var(--line);
+    backdrop-filter:blur(10px);
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    overflow:hidden;
+  }
+  .card::before{
+    content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s ease;
+    background:radial-gradient(340px 160px at 0% 0%, var(--accent,var(--cyan)) , transparent 65%);
+    filter:blur(10px); pointer-events:none;
+  }
+  .card:hover{ transform:translateY(-4px); border-color:rgba(232,236,247,0.22); }
+  .card:hover::before{ opacity:.12; }
+  .card-top{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
+  .icon-box{
+    width:46px; height:46px; border-radius:12px; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:21px;
+    background:rgba(255,255,255,0.04); border:1px solid var(--line);
+  }
+  .tag{
+    font-family:'Space Grotesk',monospace; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent,var(--cyan)); font-weight:700;
+  }
+  h3.app-name{
+    font-family:'Sora',sans-serif; font-weight:700; font-size:19px; margin-top:2px;
+  }
+  p.hook{
+    font-family:'Sora',sans-serif; font-weight:600; font-size:15.5px; line-height:1.45;
+    color:var(--ink); margin-bottom:10px;
+  }
+  p.desc{ font-size:14px; line-height:1.6; color:var(--ink-dim); }
+  .card-foot{
+    margin-top:18px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:11.5px; color:var(--ink-dim); font-family:'Space Grotesk',monospace; letter-spacing:.04em;
+  }
+
+  /* ---------- CLOSER ---------- */
+  .closer{
+    padding:70px 0 110px; text-align:center; border-top:1px solid var(--line);
+  }
+  .closer h2{
+    font-family:'Sora',sans-serif; font-weight:800; font-size:clamp(28px,4vw,44px); letter-spacing:-.02em; margin-bottom:18px;
+  }
+  .closer h2 span{ color:var(--cyan); }
+  .closer p{ color:var(--ink-dim); font-size:16px; max-width:520px; margin:0 auto; line-height:1.6; }
+  .closer .stamp{
+    margin-top:38px; display:inline-flex; gap:10px; align-items:center;
+    font-family:'Space Grotesk',monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold);
+    border:1px solid rgba(247,201,72,0.35); padding:10px 20px; border-radius:100px;
+    background:rgba(247,201,72,0.05);
+  }
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 8px var(--gold);}
+
+  footer{ text-align:center; padding:26px 0 40px; color:var(--ink-dim); font-size:12px; font-family:'Space Grotesk',monospace; letter-spacing:.05em;}
+
+  /* ---------- WHATSAPP CTA ---------- */
+  .wa-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',monospace; font-weight:700; font-size:14px; letter-spacing:.03em;
+    color:#04140f; background:linear-gradient(120deg,#25d366,#22d3ee);
+    padding:15px 28px; border-radius:100px; text-decoration:none;
+    box-shadow:0 10px 30px rgba(37,211,102,0.25), 0 0 0 1px rgba(255,255,255,0.06) inset;
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .wa-btn:hover{ transform:translateY(-2px); box-shadow:0 14px 36px rgba(37,211,102,0.4), 0 0 0 1px rgba(255,255,255,0.08) inset; }
+  .wa-icon{ font-size:17px; }
+
+  .wa-float{
+    position:fixed; right:24px; bottom:24px; z-index:50;
+    width:56px; height:56px; border-radius:50%;
+    background:linear-gradient(135deg,#25d366,#128c7e);
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; text-decoration:none;
+    box-shadow:0 8px 24px rgba(37,211,102,0.45), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    animation:pulse-wa 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse-wa{
+    0%,100%{ box-shadow:0 8px 24px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.35); }
+    50%{ box-shadow:0 8px 24px rgba(37,211,102,0.45), 0 0 0 10px rgba(37,211,102,0); }
+  }
+  @media (max-width:640px){
+    .wa-float{ right:16px; bottom:16px; width:52px; height:52px; }
+  }
+
+  @media (max-width:640px){
+    .hub-stage{ height:280px; transform:scale(0.82); }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">PT. PERSADA SEJAHTERA AGRO MAKMUR &nbsp;·&nbsp; DIGITAL SUITE</div>
+    <h1 class="title">Satu Launcher.<br>Tujuh Kekuatan.<br>Nol Ribet.</h1>
+    <p class="subtitle">Dulu buka satu aplikasi kerja aja udah drama. Sekarang <b>7 sistem operasional PT. PSAM</b> — dari kebun sampai keuangan — ngumpul di satu tempat, satu klik, satu tampilan yang nggak bikin mata capek.</p>
+
+    <div class="hub-stage">
+      <div class="orbit o1">
+        <div class="node n1">🌱</div>
+        <div class="node n2">👥</div>
+        <div class="node n3">⚙️</div>
+        <div class="node n4">📦</div>
+        <div class="node n5">💰</div>
+        <div class="node n6">🏭</div>
+      </div>
+      <div class="orbit o2"></div>
+      <div class="node n7 node-fixed">🔍</div>
+      <div class="hub-core">SUITE<br>LAUNCHER</div>
+    </div>
+  </header>
+
+  <div class="section-label">// Isi Launcher</div>
+  <h2 class="section-title">7 Aplikasi, 7 Alasan Kerja Lo Jadi Lebih Enak</h2>
+
+  <div class="grid">
+
+    <div class="card" style="--accent:#22d3ee">
+      <div class="card-top">
+        <div class="icon-box">🌱</div>
+        <div>
+          <div class="tag">Kebun</div>
+          <h3 class="app-name">War Room Plantation</h3>
+        </div>
+      </div>
+      <p class="hook">Kebun lo, tapi bisa dipantau kayak main strategi game.</p>
+      <p class="desc">Monitoring produksi kebun & dashboard eksekutif real-time. Nggak perlu telepon ke lapangan buat nanya progress — buka WRP, semua kelihatan.</p>
+      <div class="card-foot">WRP.DESKTOP.EXE</div>
+    </div>
+
+    <div class="card" style="--accent:#a78bfa">
+      <div class="card-top">
+        <div class="icon-box">👥</div>
+        <div>
+          <div class="tag">HR & PGA</div>
+          <h3 class="app-name">HRPGA Desktop</h3>
+        </div>
+      </div>
+      <p class="hook">HR yang nggak bikin ribet, PGA yang nggak bikin emosi.</p>
+      <p class="desc">Cuti, aset, dan data karyawan kelar tanpa drama Excel yang suka error sendiri. 881 karyawan, satu sistem, nol chaos.</p>
+      <div class="card-foot">HRPGA.DESKTOP.EXE</div>
+    </div>
+
+    <div class="card" style="--accent:#f7c948">
+      <div class="card-top">
+        <div class="icon-box">⚙️</div>
+        <div>
+          <div class="tag">Engineering</div>
+          <h3 class="app-name">Engineering Management</h3>
+        </div>
+      </div>
+      <p class="hook">Biar alat berat lo nggak jadi "berat sebelah".</p>
+      <p class="desc">Work order, aktivitas harian, dan aset engineering dipantau ketat. Telat maintenance dikit, alarm langsung nyala.</p>
+      <div class="card-foot">EMS.DESKTOP.EXE</div>
+    </div>
+
+    <div class="card" style="--accent:#22d3ee">
+      <div class="card-top">
+        <div class="icon-box">📦</div>
+        <div>
+          <div class="tag">Gudang</div>
+          <h3 class="app-name">Gudang Desktop</h3>
+        </div>
+      </div>
+      <p class="hook">Stok ilang itu mitos, kalau sistemnya bener.</p>
+      <p class="desc">Stok barang, mutasi, dan inventaris tercatat rapi. Nggak ada lagi cerita "barangnya kemana ya?" — gudang jadi transparan kayak kaca.</p>
+      <div class="card-foot">GUDANG.DESKTOP.EXE</div>
+    </div>
+
+    <div class="card" style="--accent:#a78bfa">
+      <div class="card-top">
+        <div class="icon-box">💰</div>
+        <div>
+          <div class="tag">Keuangan</div>
+          <h3 class="app-name">Keuangan Desktop</h3>
+        </div>
+      </div>
+      <p class="hook">Arus kas lo, dipantau kayak trader mantengin chart.</p>
+      <p class="desc">Akuntansi, laporan keuangan, dan arus kas real-time & akurat. Nggak ada lagi rekonsiliasi yang bikin lembur sampai subuh.</p>
+      <div class="card-foot">KEUANGAN.DESKTOP.EXE</div>
+    </div>
+
+    <div class="card" style="--accent:#f7c948">
+      <div class="card-top">
+        <div class="icon-box">🏭</div>
+        <div>
+          <div class="tag">Pabrik</div>
+          <h3 class="app-name">PKS Desktop</h3>
+        </div>
+      </div>
+      <p class="hook">OER naik, FFA turun, CPO makin cuan.</p>
+      <p class="desc">Kualitas produksi PKS — OER, FFA, DOBI — dipantau ketat biar setiap tetes CPO yang keluar emang kualitas juara.</p>
+      <div class="card-foot">PKS.DESKTOP.EXE</div>
+    </div>
+
+    <div class="card" style="--accent:#22d3ee">
+      <div class="card-top">
+        <div class="icon-box">🔍</div>
+        <div>
+          <div class="tag">Kepatuhan</div>
+          <h3 class="app-name">Audit Desktop</h3>
+        </div>
+      </div>
+      <p class="hook">Temuan nggak nyangkut, tindak lanjut nggak macet.</p>
+      <p class="desc">Setiap temuan audit tercatat dan ditindaklanjuti. Kepatuhan bukan formalitas — ini benteng perusahaan.</p>
+      <div class="card-foot">AUDIT.DESKTOP.EXE</div>
+    </div>
+
+  </div>
+
+  <div class="closer">
+    <h2>Satu ekosistem. <span>Nol ribet.</span></h2>
+    <p>7 aplikasi yang saling nyambung, cepat diakses, dan tampil beda dari sistem perusahaan pada umumnya — glassmorphism dark navy dengan aksen cyan, purple, dan gold.</p>
+    <div class="stamp"><span class="dot"></span> PT. PSAM — INTERNAL DIGITAL SUITE</div>
+
+    <div style="margin-top:30px;">
+      <a href="https://wa.me/62816621180?text=Halo%2C%20saya%20tertarik%20dengan%20Suite%20Launcher%20PT.%20PSAM%2C%20boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener" class="wa-btn">
+        <span class="wa-icon">💬</span> Chat WhatsApp — 0816 621 180
+      </a>
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/62816621180?text=Halo%2C%20saya%20tertarik%20dengan%20Suite%20Launcher%20PT.%20PSAM%2C%20boleh%20info%20lebih%20lanjut%3F" target="_blank" rel="noopener" class="wa-float" aria-label="Chat WhatsApp">
+  <span>💬</span>
+</a>
+
+<footer>© PT. PERSADA SEJAHTERA AGRO MAKMUR — SUITE LAUNCHER</footer>
+
+</body>
+</html>
