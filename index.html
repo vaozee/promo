@@ -54,9 +54,11 @@
   }
   .hub-core{
     position:relative; width:118px; height:118px; border-radius:26px;
-    background:linear-gradient(145deg,#161c40,#0c1029);
-    border:1px solid rgba(34,211,238,0.35);
-    box-shadow:0 0 0 1px rgba(255,255,255,0.02) inset, 0 0 60px rgba(34,211,238,0.25), 0 25px 60px rgba(0,0,0,0.5);
+    background:linear-gradient(145deg, rgba(255,255,255,0.14), rgba(22,28,64,0.65) 55%, rgba(12,16,41,0.85));
+    backdrop-filter:blur(18px) saturate(180%);
+    -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(34,211,238,0.45);
+    box-shadow:0 1px 0 0 rgba(255,255,255,0.18) inset, 0 0 0 1px rgba(255,255,255,0.03) inset, 0 0 70px rgba(34,211,238,0.3), 0 25px 60px rgba(0,0,0,0.5);
     display:flex; align-items:center; justify-content:center;
     font-family:'Space Grotesk',monospace; font-weight:700; font-size:13px; letter-spacing:.05em;
     color:var(--cyan); text-align:center; z-index:5;
@@ -67,11 +69,23 @@
   }
   .orbit.o1{width:320px; height:320px; animation:spin 40s linear infinite;}
   .orbit.o2{width:230px; height:230px; animation:spin 28s linear infinite reverse;}
+  .hub-stage:hover .orbit.o1, .hub-stage:hover .orbit.o2{ animation-play-state:paused; }
   .node{
     position:absolute; width:46px; height:46px; border-radius:12px;
-    background:rgba(17,22,49,0.9); border:1px solid var(--line);
+    background:linear-gradient(150deg, rgba(255,255,255,0.16), rgba(17,22,49,0.75));
+    border:1px solid rgba(232,236,247,0.22);
     display:flex; align-items:center; justify-content:center; font-size:19px;
-    backdrop-filter:blur(6px);
+    backdrop-filter:blur(12px) saturate(180%);
+    -webkit-backdrop-filter:blur(12px) saturate(180%);
+    box-shadow:0 1px 0 0 rgba(255,255,255,0.18) inset, 0 10px 24px rgba(0,0,0,0.35);
+    cursor:pointer; pointer-events:auto;
+    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .node:hover{
+    transform:scale(1.18);
+    border-color:rgba(255,255,255,0.5);
+    box-shadow:0 1px 0 0 rgba(255,255,255,0.3) inset, 0 0 22px rgba(255,255,255,0.25), 0 14px 30px rgba(0,0,0,0.45);
+    z-index:8;
   }
   @keyframes spin{ to{ transform:translate(-50%,-50%) rotate(360deg);} }
   .node-fixed{ animation:none !important; }
@@ -100,19 +114,37 @@
   }
   .card{
     position:relative; border-radius:20px; padding:28px 26px 26px;
-    background:linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
-    border:1px solid var(--line);
-    backdrop-filter:blur(10px);
-    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    background:linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.015) 55%, rgba(255,255,255,0.05));
+    border:1px solid rgba(232,236,247,0.16);
+    backdrop-filter:blur(22px) saturate(180%);
+    -webkit-backdrop-filter:blur(22px) saturate(180%);
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.14) inset,
+      0 0 0 1px rgba(255,255,255,0.03) inset,
+      0 20px 50px rgba(0,0,0,0.35);
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease, background .35s ease;
     overflow:hidden;
+  }
+  .card::after{
+    content:''; position:absolute; top:0; left:0; right:0; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.55), transparent);
+    pointer-events:none;
   }
   .card::before{
     content:''; position:absolute; inset:0; opacity:0; transition:opacity .35s ease;
     background:radial-gradient(340px 160px at 0% 0%, var(--accent,var(--cyan)) , transparent 65%);
     filter:blur(10px); pointer-events:none;
   }
-  .card:hover{ transform:translateY(-4px); border-color:rgba(232,236,247,0.22); }
-  .card:hover::before{ opacity:.12; }
+  .card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(232,236,247,0.32);
+    background:linear-gradient(160deg, rgba(255,255,255,0.13), rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.07));
+    box-shadow:
+      0 1px 0 0 rgba(255,255,255,0.22) inset,
+      0 0 0 1px rgba(255,255,255,0.05) inset,
+      0 28px 70px rgba(0,0,0,0.45), 0 0 40px rgba(255,255,255,0.03);
+  }
+  .card:hover::before{ opacity:.16; }
   .card-top{display:flex; align-items:center; gap:14px; margin-bottom:18px;}
   .icon-box{
     width:46px; height:46px; border-radius:12px; flex-shrink:0;
@@ -215,9 +247,48 @@
   .app-modal-bar{
     display:flex; align-items:center; justify-content:space-between;
     padding:10px 16px; margin-bottom:12px; border-radius:14px;
-    background:linear-gradient(160deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
-    border:1px solid var(--line);
+    background:linear-gradient(160deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+    backdrop-filter:blur(18px) saturate(180%);
+    -webkit-backdrop-filter:blur(18px) saturate(180%);
+    border:1px solid rgba(232,236,247,0.16);
+    box-shadow:0 1px 0 0 rgba(255,255,255,0.14) inset;
   }
+
+  /* ---------- NODE INFO POPOVER ---------- */
+  .node-pop-bg{
+    position:fixed; inset:0; z-index:900; display:none;
+    background:rgba(3,5,15,0.55); backdrop-filter:blur(3px);
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .node-pop-bg.show{ display:flex; }
+  .node-pop{
+    position:relative; width:100%; max-width:400px; border-radius:20px; padding:26px 24px 24px;
+    background:linear-gradient(160deg, rgba(255,255,255,0.13), rgba(255,255,255,0.02) 55%, rgba(255,255,255,0.06));
+    backdrop-filter:blur(26px) saturate(180%);
+    -webkit-backdrop-filter:blur(26px) saturate(180%);
+    border:1px solid rgba(232,236,247,0.2);
+    box-shadow:0 1px 0 0 rgba(255,255,255,0.2) inset, 0 30px 80px rgba(0,0,0,0.55);
+    animation:popIn .25s cubic-bezier(.2,.9,.3,1.2);
+  }
+  @keyframes popIn{ from{ opacity:0; transform:scale(.92) translateY(8px);} to{ opacity:1; transform:scale(1) translateY(0);} }
+  .node-pop::before{
+    content:''; position:absolute; inset:0; border-radius:20px; opacity:.14; pointer-events:none;
+    background:radial-gradient(280px 140px at 0% 0%, var(--accent,var(--cyan)), transparent 65%);
+    filter:blur(10px);
+  }
+  .node-pop-close{
+    position:absolute; top:16px; right:16px; width:28px; height:28px; border-radius:50%; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+    color:var(--ink-dim); background:rgba(255,255,255,0.06); border:1px solid var(--line);
+    transition:.2s;
+  }
+  .node-pop-close:hover{ background:rgba(248,113,113,0.15); border-color:rgba(248,113,113,0.4); color:#fca5a5; }
+  .node-pop .icon-box{ width:50px; height:50px; font-size:23px; margin-bottom:14px; }
+  .node-pop .tag{ margin-bottom:2px; }
+  .node-pop h3{ font-family:'Sora',sans-serif; font-weight:700; font-size:20px; margin-bottom:12px; }
+  .node-pop .hook{ margin-bottom:8px; }
+  .node-pop .desc{ margin-bottom:20px; }
+  .node-pop .launch{ width:100%; justify-content:center; }
   .app-modal-title{ display:flex; align-items:center; gap:12px; font-family:'Space Grotesk',monospace; font-size:13.5px; }
   .app-modal-title .dot{ width:9px; height:9px; border-radius:50%; background:var(--cyan); box-shadow:0 0 8px var(--cyan); }
   .app-modal-title b{ font-family:'Sora',sans-serif; font-weight:700; font-size:15px; }
@@ -258,15 +329,15 @@
 
     <div class="hub-stage">
       <div class="orbit o1">
-        <div class="node n1">🌱</div>
-        <div class="node n2">👥</div>
-        <div class="node n3">⚙️</div>
-        <div class="node n4">📦</div>
-        <div class="node n5">💰</div>
-        <div class="node n6">🏭</div>
+        <div class="node n1" onclick="showNodeInfo('wrp')" title="War Room Plantation">🌱</div>
+        <div class="node n2" onclick="showNodeInfo('hrpga')" title="HRPGA Desktop">👥</div>
+        <div class="node n3" onclick="showNodeInfo('ems')" title="Engineering Management">⚙️</div>
+        <div class="node n4" onclick="showNodeInfo('gudang')" title="Gudang Desktop">📦</div>
+        <div class="node n5" onclick="showNodeInfo('keuangan')" title="Keuangan Desktop">💰</div>
+        <div class="node n6" onclick="showNodeInfo('pks')" title="SIPKS — Pabrik Kelapa Sawit">🏭</div>
       </div>
       <div class="orbit o2"></div>
-      <div class="node n7 node-fixed">🔍</div>
+      <div class="node n7 node-fixed" onclick="showNodeInfo('audit')" title="Audit Desktop">🔍</div>
       <div class="hub-core">SUITE<br>LAUNCHER</div>
     </div>
   </header>
@@ -409,6 +480,18 @@
 
 <footer>© SAWIT MONITORING — SUITE LAUNCHER</footer>
 
+<div class="node-pop-bg" id="nodePopBg" onclick="if(event.target===this) closeNodeInfo();">
+  <div class="node-pop" id="nodePop" style="--accent:#22d3ee">
+    <div class="node-pop-close" onclick="closeNodeInfo()">✕</div>
+    <div class="icon-box" id="npIcon">🌱</div>
+    <div class="tag" id="npTag">Kebun</div>
+    <h3 id="npName">App</h3>
+    <p class="hook" id="npHook">Hook</p>
+    <p class="desc" id="npDesc">Deskripsi</p>
+    <button class="launch open" id="npBtn">Buka Aplikasi ↗</button>
+  </div>
+</div>
+
 
 <div class="app-modal" id="appModal">
   <div class="app-modal-bar">
@@ -458,8 +541,49 @@ function closeApp(){
   frame.src = 'about:blank';
 }
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape') closeApp();
+  if(e.key === 'Escape'){ closeApp(); closeNodeInfo(); }
 });
+
+/* ---------- NODE INFO POPOVER (klik icon yang orbit) ---------- */
+const APP_INFO = {
+  wrp:{ icon:'🌱', tag:'Kebun', name:'War Room Plantation', accent:'#22d3ee',
+    hook:'Kebun lo, tapi bisa dipantau kayak main strategi game.',
+    desc:'Monitoring produksi kebun & dashboard eksekutif real-time. Nggak perlu telepon ke lapangan buat nanya progress — buka WRP, semua kelihatan.' },
+  hrpga:{ icon:'👥', tag:'HR & PGA', name:'HRPGA Desktop', accent:'#a78bfa',
+    hook:'HR yang nggak bikin ribet, PGA yang nggak bikin emosi.',
+    desc:'Cuti, aset, dan data karyawan kelar tanpa drama Excel yang suka error sendiri. laporan seluruh karyawan, satu sistem, nol chaos.' },
+  ems:{ icon:'⚙️', tag:'Engineering', name:'Engineering Management', accent:'#f7c948',
+    hook:'Biar alat berat lo nggak jadi "berat sebelah".',
+    desc:'Work order, aktivitas harian, dan aset engineering dipantau ketat. Telat maintenance dikit, alarm langsung nyala.' },
+  gudang:{ icon:'📦', tag:'Gudang', name:'Gudang Desktop', accent:'#22d3ee',
+    hook:'Stok ilang itu mitos, kalau sistemnya bener.',
+    desc:'Stok barang, mutasi, dan inventaris tercatat rapi. Nggak ada lagi cerita "barangnya kemana ya?" — gudang jadi transparan kayak kaca.' },
+  keuangan:{ icon:'💰', tag:'Keuangan', name:'Keuangan Desktop', accent:'#a78bfa',
+    hook:'Arus kas lo, dipantau kayak trader mantengin chart.',
+    desc:'Akuntansi, laporan keuangan, dan arus kas real-time & akurat. Nggak ada lagi rekonsiliasi yang bikin lembur sampai subuh.' },
+  pks:{ icon:'🏭', tag:'Pabrik', name:'SIPKS — Pabrik Kelapa Sawit', accent:'#f7c948',
+    hook:'OER naik, FFA turun, CPO makin cuan.',
+    desc:'Kualitas produksi PKS — OER, FFA, DOBI — dipantau ketat biar setiap tetes CPO yang keluar emang kualitas juara.' },
+  audit:{ icon:'🔍', tag:'Kepatuhan', name:'Audit Desktop', accent:'#22d3ee',
+    hook:'Temuan nggak nyangkut, tindak lanjut nggak macet.',
+    desc:'Setiap temuan audit tercatat dan ditindaklanjuti. Kepatuhan bukan formalitas — ini benteng perusahaan.' },
+};
+function showNodeInfo(key){
+  const info = APP_INFO[key];
+  if(!info) return;
+  document.getElementById('nodePop').style.setProperty('--accent', info.accent);
+  document.getElementById('npIcon').textContent = info.icon;
+  document.getElementById('npTag').textContent = info.tag;
+  document.getElementById('npName').textContent = info.name;
+  document.getElementById('npHook').textContent = info.hook;
+  document.getElementById('npDesc').textContent = info.desc;
+  const btn = document.getElementById('npBtn');
+  btn.onclick = function(){ closeNodeInfo(); openApp(key, info.name); };
+  document.getElementById('nodePopBg').classList.add('show');
+}
+function closeNodeInfo(){
+  document.getElementById('nodePopBg').classList.remove('show');
+}
 </script>
 
 </body>
